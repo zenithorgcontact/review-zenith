@@ -1,6 +1,5 @@
 # Met le site en ligne sur GitHub Pages à chaque envoi sur main.
 # Les deux valeurs Supabase ci-dessous sont publiques (clé « anon », protégée par les règles RLS).
-# Tant qu'elles sont vides, le site tourne en mode démo.
 name: Mise en ligne
 
 on:
@@ -21,8 +20,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
-      VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+      VITE_SUPABASE_URL: https://poawpjnhcsqhpqywoqzx.supabase.co
+      VITE_SUPABASE_ANON_KEY: sb_publishable_43oHpDSKKqt-zG4vC7IGdg_u5inK54S
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
