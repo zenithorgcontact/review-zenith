@@ -12,8 +12,8 @@ function Shell({ children }) {
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-gold/10 blur-3xl" />
       <div className="relative w-full max-w-md">
         <div className="mb-8 flex flex-col items-center text-center">
-          <LogoMark size={76} />
-          <h1 className="mt-4 text-3xl font-bold tracking-[0.35em] text-gold-light">ZENITH</h1>
+          <LogoMark size={140} className="drop-shadow-[0_0_30px_rgba(227,173,74,.35)]" />
+          <h1 className="text-gold-grad -mt-2 text-4xl font-black tracking-[0.06em]">ZENITH</h1>
           <p className="mt-1 text-xs uppercase tracking-[0.4em] text-zinc-500">Salle de review</p>
           <p className="mt-5 max-w-sm text-sm text-zinc-400">Analyse des VOD Warzone. On travaille le game sense et le mental — pas la visée.</p>
         </div>
@@ -37,7 +37,7 @@ function DemoLogin() {
         <div className="my-5 flex items-center gap-3 text-[11px] uppercase tracking-widest text-zinc-600"><div className="h-px flex-1 bg-white/10" />ou comme joueur<div className="h-px flex-1 bg-white/10" /></div>
         <div className="grid grid-cols-3 gap-2">
           {roster.map((r) => (
-            <button key={r.id} className="btn-ghost !px-2 text-xs" onClick={() => api.demoLogin({ id: 'demo-' + r.id, role: 'player', display_name: r.name, roster_id: r.id })}>{r.name}</button>
+            <button key={r.id} className="btn-ghost !px-1 normal-case !tracking-normal text-[13px]" onClick={() => api.demoLogin({ id: 'demo-' + r.id, role: 'player', display_name: r.name, roster_id: r.id })}>{r.name}</button>
           ))}
         </div>
       </div>

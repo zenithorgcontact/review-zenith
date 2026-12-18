@@ -84,16 +84,14 @@ const VodPlayer = forwardRef(function VodPlayer({ url, startAt }, ref) {
 
   if (!vod) {
     return (
-      <div className="grid aspect-video w-full place-items-center rounded-2xl border border-dashed border-white/10 bg-ink-900 p-6 text-center">
-        <div>
-          <div className="font-display text-zinc-300">Pas de VOD liée</div>
-          <p className="mt-1 text-sm text-zinc-500">Ajoute un lien Twitch ou YouTube à la session. Tu peux quand même taguer en saisissant le timestamp à la main.</p>
-        </div>
+      <div className="flex items-center gap-3 rounded-md border border-dashed border-gold/20 bg-ink-900/60 px-4 py-3">
+        <span className="text-gold/70" aria-hidden>▶</span>
+        <p className="text-sm text-zinc-400"><b className="text-zinc-200">Pas de VOD liée.</b> Ajoute un lien Twitch ou YouTube dans « Modifier ». Tu peux quand même taguer en saisissant le timestamp.</p>
       </div>
     )
   }
   return (
-    <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-white/[0.06] bg-black">
+    <div className="relative aspect-video w-full overflow-hidden rounded-md border border-gold/15 bg-black">
       <div ref={host} className="absolute inset-0" />
       {error && <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-zinc-400">Impossible de charger le lecteur ({error}).</div>}
     </div>

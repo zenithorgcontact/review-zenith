@@ -107,10 +107,10 @@ export default function SessionView() {
         title={session.title}
         sub={<span>{session.placement ? <b className="text-gold-light">Top {session.placement}</b> : 'Top —'} · {players.map((p) => p.name).join(' · ')}</span>}
         actions={<>
-          <button className="btn-ghost" onClick={copyDiscord}>Copier pour Discord</button>
+          <button className="btn-ghost" onClick={copyDiscord}><span className="md:hidden">Discord</span><span className="hidden md:inline">Copier pour Discord</span></button>
           {isCoach && webhook && <button className="btn-ghost" onClick={sendDiscord}>Poster sur Discord</button>}
           {isCoach && <Link className="btn-ghost" to={`/sessions/${id}/modifier`}>Modifier</Link>}
-          {isCoach && <button className="btn-danger" onClick={deleteSession}>Supprimer</button>}
+          {isCoach && <button className="btn-danger hidden md:inline-flex" onClick={deleteSession}>Supprimer</button>}
         </>}
       />
 
@@ -120,12 +120,18 @@ export default function SessionView() {
           <div>
             <VodPlayer ref={player} url={session.vod_url} startAt={session.vod_start} />
             {isCoach && (
-              <div className="mt-3 flex items-center gap-3">
-                <button className="btn-gold flex-1 py-3 text-base sm:flex-none sm:px-8" onClick={tagNow}>
+              <>
+              {/* Téléphone : bouton flottant toujours accessible au-dessus des onglets */}
+              <button className="btn-gold fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-30 px-5 py-3.5 shadow-[0_10px_30px_-6px_rgba(227,173,74,.7)] md:hidden" onClick={tagNow} aria-label="Taguer maintenant">
+                <span className="text-base leading-none">✦</span> Taguer
+              </button>
+              <div className="mt-3 hidden items-center gap-3 md:flex">
+                <button className="btn-gold px-8 py-3" onClick={tagNow}>
                   <span className="text-lg leading-none">✦</span> Taguer maintenant
                 </button>
-                <span className="hidden text-xs text-zinc-500 sm:inline">Raccourci : touche <kbd className="rounded border border-white/15 px-1.5 py-0.5 text-zinc-300">T</kbd></span>
+                <span className="text-xs text-zinc-500">Raccourci : touche <kbd className="rounded border border-white/15 px-1.5 py-0.5 text-zinc-300">T</kbd></span>
               </div>
+              </>
             )}
           </div>
 
@@ -152,7 +158,7 @@ export default function SessionView() {
           {/* Filtres */}
           <div className="card space-y-3 p-4">
             <div className="flex items-center justify-between gap-3">
-              <h2 className="text-base font-semibold uppercase tracking-[0.14em] text-zinc-300">Timeline</h2>
+              <h2 className="text-sm uppercase tracking-[0.1em] text-zinc-200">Timeline</h2>
               <div className="flex gap-3 text-xs">
                 <span className="text-good">✓ {counts.good}</span><span className="text-bad">✕ {counts.error}</span><span className="text-violet-zen">★ {counts.key}</span>
               </div>
@@ -194,6 +200,7 @@ export default function SessionView() {
               </Empty>
             )}
           </div>
+          {isCoach && <button className="w-full py-4 text-xs font-bold uppercase tracking-[0.14em] text-bad/80 md:hidden" onClick={deleteSession}>Supprimer la session</button>}
         </div>
 
         {/* Colonne droite : formulaire de tag (panneau sur desktop, feuille plein écran sur mobile) */}

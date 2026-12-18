@@ -6,10 +6,10 @@ export function PageHeader({ eyebrow, title, sub, actions }) {
     <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div className="min-w-0">
         {eyebrow && <div className="eyebrow print-gold mb-2">{eyebrow}</div>}
-        <h1 className="truncate text-2xl font-bold md:text-3xl">{title}</h1>
+        <h1 className="text-[22px] leading-tight md:text-3xl">{title}</h1>
         {sub && <div className="mt-1.5 text-sm text-zinc-400">{sub}</div>}
       </div>
-      {actions && <div className="no-print flex flex-wrap gap-2">{actions}</div>}
+      {actions && <div className="page-actions no-print flex flex-wrap gap-2">{actions}</div>}
     </div>
   )
 }
