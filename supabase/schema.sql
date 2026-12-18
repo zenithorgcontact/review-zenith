@@ -13,10 +13,13 @@ create table if not exists public.roster (
   id          uuid primary key default gen_random_uuid(),
   name        text not null,                 -- pseudo affiché (ex : SYNOZ)
   discord     text,                          -- pseudo Discord (ex : synoz_wz)
+  twitch      text,                          -- pseudo Twitch (login)
   email       text,                          -- optionnel : pour lier un compte email
   active      boolean not null default true,
   created_at  timestamptz not null default now()
 );
+
+alter table public.roster add column if not exists twitch text;  -- bases créées avant l'ajout de Twitch
 
 -- ---------------------------------------------------------------------
 -- PLAYERS : comptes connectés (1 ligne par utilisateur auth) + rôle
@@ -112,19 +115,22 @@ create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
 declare
   meta      jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
+  provider  text  := coalesce(new.raw_app_meta_data->>'provider', 'email');
   dname     text  := lower(split_part(coalesce(meta->>'name', meta->>'user_name', meta->>'preferred_username', ''), '#', 1));
   gname     text  := lower(coalesce(meta->'custom_claims'->>'global_name', meta->>'full_name', ''));
+  nick      text  := lower(coalesce(meta->>'nickname', meta->>'slug', ''));
   rid       uuid;
   first_one boolean;
 begin
   select id into rid from public.roster
-   where (discord is not null and lower(discord) in (dname, gname) and dname <> '')
-      or (email is not null and lower(email) = lower(new.email))
+   where (provider = 'discord' and discord is not null and dname <> '' and lower(discord) in (dname, gname))
+      or (provider = 'twitch' and twitch is not null and lower(twitch) in (dname, gname, nick) and lower(twitch) <> '')
+      or (email is not null and new.email is not null and lower(email) = lower(new.email))
    limit 1;
   select not exists (select 1 from public.players where role = 'coach') into first_one;
   insert into public.players (id, display_name, role, roster_id)
   values (new.id,
-          coalesce(meta->>'full_name', meta->>'name', split_part(new.email, '@', 1)),
+          coalesce(meta->>'nickname', meta->>'full_name', meta->>'name', split_part(new.email, '@', 1)),
           case when first_one then 'coach' else 'player' end,
           rid)
   on conflict (id) do nothing;

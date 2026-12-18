@@ -81,6 +81,9 @@ export const api = {
   async magicLink(email) {
     throwIf(await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: location.origin + location.pathname } }))
   },
+  async signInTwitch() {
+    throwIf(await supabase.auth.signInWithOAuth({ provider: 'twitch', options: { redirectTo: location.origin + location.pathname } }))
+  },
   async signInDiscord() {
     throwIf(await supabase.auth.signInWithOAuth({ provider: 'discord', options: { redirectTo: location.origin + location.pathname } }))
   },
