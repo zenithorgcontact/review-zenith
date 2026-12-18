@@ -110,10 +110,14 @@ export const DEFAULT_ROSTER = [
 
 // Cartes fournies avec le site (image + zones). Utilisées tant que le coach
 // n'a pas envoyé sa propre image ou dessiné ses propres zones.
-// Image Hajin : metaradar.gg.
+// Images Hajin et Zodiac : metaradar.gg.
 export const MAP_PRESETS = {
   Hajin: {
     image: 'maps/hajin.jpg',
     pois: [{"name": "14th Political Prison", "x": 0.1493, "y": 0.1333, "w": 0.1202, "h": 0.1153}, {"name": "Chang-San Air Base", "x": 0.0456, "y": 0.4633, "w": 0.1617, "h": 0.1412}, {"name": "Cheongun Village", "x": 0.4934, "y": 0.339, "w": 0.097, "h": 0.0678}, {"name": "Mirae General Hospital", "x": 0.5638, "y": 0.4237, "w": 0.0929, "h": 0.0825}, {"name": "Haneul Nuclear Reactor", "x": 0.767, "y": 0.2147, "w": 0.1575, "h": 0.2429}, {"name": "Nurigo Mall", "x": 0.7007, "y": 0.522, "w": 0.0912, "h": 0.0881}, {"name": "The Grid", "x": 0.6385, "y": 0.6158, "w": 0.0912, "h": 0.087}, {"name": "Cheonwang Peak Array", "x": 0.4643, "y": 0.6102, "w": 0.1078, "h": 0.096}, {"name": "Songdo Wharf", "x": 0.7919, "y": 0.6836, "w": 0.0995, "h": 0.096}, {"name": "Deadtown", "x": 0.1534, "y": 0.7006, "w": 0.0954, "h": 0.1017}, {"name": "Imjin Farmland", "x": 0.2819, "y": 0.7345, "w": 0.1161, "h": 0.1243}, {"name": "Wolves Stadium", "x": 0.5887, "y": 0.7322, "w": 0.0929, "h": 0.087}, {"name": "Hajin River Heights", "x": 0.6633, "y": 0.8249, "w": 0.0995, "h": 0.0847}],
+  },
+  Zodiac: {
+    image: 'maps/zodiac.jpg',
+    pois: [{"name": "Admin", "x": 0.0217, "y": 0.0857, "w": 0.1848, "h": 0.2326}, {"name": "Solar", "x": 0.2228, "y": 0.0149, "w": 0.163, "h": 0.1922}, {"name": "Old Mines", "x": 0.4511, "y": 0.1464, "w": 0.2772, "h": 0.2326}, {"name": "Dispatch", "x": 0.125, "y": 0.4599, "w": 0.1663, "h": 0.172}, {"name": "Trackline", "x": 0.3804, "y": 0.4195, "w": 0.1793, "h": 0.2428}, {"name": "R&D", "x": 0.6304, "y": 0.4801, "w": 0.1304, "h": 0.1821}, {"name": "Depot", "x": 0.2446, "y": 0.642, "w": 0.1359, "h": 0.1618}, {"name": "Furnace", "x": 0.3913, "y": 0.6925, "w": 0.1283, "h": 0.1618}, {"name": "Sentinel", "x": 0.75, "y": 0.6521, "w": 0.163, "h": 0.1922}, {"name": "Cooling", "x": 0.5924, "y": 0.8483, "w": 0.1489, "h": 0.1517}],
   },
 }
