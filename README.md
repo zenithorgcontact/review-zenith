@@ -67,6 +67,63 @@ Sans configuration Supabase, l'app démarre en **mode démo** : les données son
 - **Export PDF** : bouton « Exporter en PDF », puis « Enregistrer au format PDF » dans la fenêtre d'impression (mise en page claire dédiée à l'impression).
 - Page **Grille pro** : les critères de référence.
 
+## Analyse automatique des lives (gratuit)
+
+Le dossier `analyzer/` contient le serveur d'analyse. Il ne fait appel à **aucune IA payante** : il lit l'image du stream (OCR hors ligne et reconnaissance de la minimap) sur ta propre machine ou un petit serveur.
+
+Ce qu'il fait :
+- **Découpe d'un live en games** : repère les écrans de déploiement et de fin (« Éliminé », victoire, classement) et lit le top final.
+- **Moments à trancher** : repère les kills, knocks, morts, réas, redéploiements et alertes de gaz, et les regroupe en moments. Ils arrivent dans la timeline avec le verdict « À trancher » et le badge « Auto ». Le coach décide ensuite si c'est une erreur ou une bonne action.
+- **Tracé des déplacements et affiche de fin de game** : compare la minimap à l'image complète de la carte pour retrouver la position du joueur, trace le parcours (atterrissage, fights, mort) et génère une affiche 1080×1350.
+- **Scouting** : sur le live d'un pro, repère où il atterrit à chaque game et ajoute le drop à la page Scouting.
+
+Limites à connaître :
+- Il ne voit que l'écran du streamer (un seul point de vue), pas les comms ni les autres joueurs.
+- Il ne juge pas : il repère les moments, c'est l'équipe qui tranche.
+- Les zones de l'écran (minimap, bandeau de kill) sont réglées par défaut et doivent être **calibrées sur une vraie VOD** (voir plus bas).
+- Les rediffs Twitch expirent : lance l'analyse avant.
+- Compter quelques minutes par game, selon la machine.
+
+### 1. Préparer la base
+Relance `supabase/schema.sql` dans l'éditeur SQL (la fin du fichier ajoute les tables `lives`, `jobs`, `maps`, `drops` et les buckets de stockage).
+
+### 2. Ajouter les cartes
+Dans le site : **Scouting → Gérer les cartes et zones**. Pour chaque carte, envoie une capture de la carte tactique en jeu (carte complète, sans zoom), puis dessine les zones (Control Center, etc.) : deux clics, coin à coin.
+
+### 3. Lancer le serveur d'analyse
+Il lui faut deux variables d'environnement, à ne **jamais** mettre dans le code ni dans le site :
+- `SUPABASE_URL` : l'URL du projet ;
+- `SUPABASE_SERVICE_KEY` : la clé `service_role` (Supabase → Project Settings → API).
+
+Avec Docker (le plus simple, sur un petit serveur ou un PC) :
+```bash
+cd analyzer
+docker build -t zenith-analyzer .
+docker run -d --restart unless-stopped -e SUPABASE_URL=... -e SUPABASE_SERVICE_KEY=... zenith-analyzer
+```
+
+Sans Docker (Python 3.10+ et ffmpeg installés) :
+```bash
+cd analyzer
+pip install -r requirements.txt
+SUPABASE_URL=... SUPABASE_SERVICE_KEY=... python -m zenith_analyzer worker
+```
+
+Le serveur n'ouvre aucun port : il interroge la table `jobs` toutes les quelques secondes. Dans le site, **Sessions → Importer un live**, colle la rediff, puis choisis la game à analyser.
+
+### 4. Calibrer sur une vraie VOD
+```bash
+python -m zenith_analyzer calibrate "<lien de la rediff>" --at 1500 --out calibration.png
+```
+L'image montre les zones lues (minimap, centre, bandeau). Si elles ne tombent pas au bon endroit, ajuste `regions` dans `analyzer/config.json` (valeurs en fraction de l'écran : x, y, largeur, hauteur). Les mots-clés reconnus (FR et EN) sont aussi dans ce fichier.
+
+### Utilisation en ligne de commande (sans Supabase)
+```bash
+python -m zenith_analyzer split "<lien>"                       # liste les games
+python -m zenith_analyzer run "<lien>" --out resultats/ --maps-dir cartes/   # analyse tout
+```
+Chaque game produit `analyse.json` et `affiche.png`.
+
 ## Notes
 
 - Embed Twitch : Twitch exige que le domaine du site soit déclaré (`parent`) ; l'app l'envoie automatiquement. Le site doit être servi en HTTPS (ou `localhost`).

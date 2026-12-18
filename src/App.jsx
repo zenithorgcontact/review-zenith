@@ -12,6 +12,9 @@ import TeamReport from './pages/TeamReport'
 import Grille from './pages/Grille'
 import Roster from './pages/Roster'
 import Settings from './pages/Settings'
+import Lives from './pages/Lives'
+import Scouting from './pages/Scouting'
+import Cartes from './pages/Cartes'
 
 function Gate() {
   const { me, isCoach } = useApp()
@@ -31,6 +34,9 @@ function Gate() {
         <Route path="/rapports/equipe" element={coachOnly(<TeamReport />)} />
         <Route path="/rapports/:rosterId" element={<PlayerReport />} />
         <Route path="/grille" element={<Grille />} />
+        <Route path="/scouting" element={<Scouting />} />
+        <Route path="/lives" element={coachOnly(<Lives />)} />
+        <Route path="/cartes" element={coachOnly(<Cartes />)} />
         <Route path="/roster" element={coachOnly(<Roster />)} />
         <Route path="/reglages" element={coachOnly(<Settings />)} />
         <Route path="*" element={<Navigate to="/sessions" replace />} />

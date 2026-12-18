@@ -32,7 +32,7 @@ export default function Sessions() {
     <>
       <PageHeader eyebrow="Sessions VOD" title={isCoach ? 'Salle de review' : 'Mes sessions'}
         sub={isCoach ? 'Toutes les games analysées par le staff.' : 'Les sessions où tu apparais.'}
-        actions={isCoach && <Link to="/sessions/nouvelle" className="btn-gold">+ Nouvelle session</Link>} />
+        actions={isCoach && <><Link to="/lives" className="btn-ghost">Importer un live</Link><Link to="/sessions/nouvelle" className="btn-gold">+ Nouvelle session</Link></>} />
 
       <div className="mb-5 grid gap-2 sm:grid-cols-[1fr_auto_auto]">
         <input className="input" placeholder="Rechercher une session…" value={q} onChange={(e) => setQ(e.target.value)} />
