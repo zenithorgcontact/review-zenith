@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/store'
 import { useApp } from '../lib/app'
-import { MAPS, MODES } from '../lib/constants'
+import { MODES } from '../lib/constants'
 import { PageHeader, Empty } from '../components/ui'
 import { fmtDate, parseVod } from '../lib/utils'
 
@@ -37,7 +37,7 @@ export default function Sessions() {
       <div className="mb-5 grid gap-2 sm:grid-cols-[1fr_auto_auto]">
         <input className="input" placeholder="Rechercher une session…" value={q} onChange={(e) => setQ(e.target.value)} />
         <select className="input sm:w-44" value={map} onChange={(e) => setMap(e.target.value)} aria-label="Carte">
-          <option value="">Toutes les cartes</option>{MAPS.map((m) => <option key={m}>{m}</option>)}
+          <option value="">Toutes les cartes</option>{[...new Set((sessions || []).map((s) => s.map).filter(Boolean))].sort().map((m) => <option key={m}>{m}</option>)}
         </select>
         <select className="input sm:w-44" value={mode} onChange={(e) => setMode(e.target.value)} aria-label="Mode">
           <option value="">Tous les modes</option>{MODES.map((m) => <option key={m}>{m}</option>)}

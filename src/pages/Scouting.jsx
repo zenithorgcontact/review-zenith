@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/store'
 import { useApp } from '../lib/app'
-import { PLAY_MAPS, SCOUT_MODES, SERIES } from '../lib/constants'
+import { SCOUT_MODES, SERIES } from '../lib/constants'
 import { PageHeader, Toggle, Section, Empty } from '../components/ui'
 import MapView, { poiAt } from '../components/MapView'
 import { fmtDate, cx } from '../lib/utils'
@@ -35,7 +35,7 @@ function ScoutLiveForm({ onDone }) {
 export default function Scouting() {
   const { isCoach, toast, ask } = useApp()
   const [maps, setMaps] = useState([])
-  const [mapName, setMapName] = useState(PLAY_MAPS[0])
+  const [mapName, setMapName] = useState('')
   const [mode, setMode] = useState('BR')
   const [drops, setDrops] = useState([])
   const [pro, setPro] = useState('') // filtre
@@ -43,7 +43,7 @@ export default function Scouting() {
   const [manual, setManual] = useState(null) // { pro_name, event } quand la saisie au clic est active
   const [hover, setHover] = useState(null)
 
-  useEffect(() => { api.maps().then(setMaps).catch(() => {}) }, [])
+  useEffect(() => { api.maps().then((m) => { setMaps(m); setMapName((cur) => cur || m[0]?.name || '') }).catch(() => {}) }, [])
   const loadDrops = useCallback(() => api.drops(mapName, mode).then(setDrops).catch(() => setDrops([])), [mapName, mode])
   useEffect(() => { loadDrops() }, [loadDrops])
   const loadLives = useCallback(() => { if (isCoach && !api.demo) api.lives('scout').then(setLives).catch(() => {}) }, [isCoach])
@@ -89,7 +89,7 @@ export default function Scouting() {
         actions={isCoach && <Link to="/cartes" className="btn-ghost">Gérer les cartes et zones</Link>} />
 
       <div className="flex flex-wrap items-center gap-2">
-        {PLAY_MAPS.map((m) => <Toggle key={m} on={mapName === m} onClick={() => setMapName(m)}>{m}</Toggle>)}
+        {maps.map((m) => <Toggle key={m.name} on={mapName === m.name} onClick={() => setMapName(m.name)}>{m.name}</Toggle>)}
         <span className="mx-1 h-6 w-px bg-white/10" />
         {SCOUT_MODES.map((m) => <Toggle key={m} on={mode === m} onClick={() => setMode(m)}>{m}</Toggle>)}
       </div>

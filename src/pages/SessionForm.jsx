@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { api } from '../lib/store'
 import { useApp } from '../lib/app'
-import { MAPS, MODES } from '../lib/constants'
+import { MODES } from '../lib/constants'
+import { useMaps } from '../lib/useMaps'
 import { PageHeader, Toggle } from '../components/ui'
 import { parseVod } from '../lib/utils'
 
@@ -12,7 +13,8 @@ export default function SessionForm() {
   const { id } = useParams()
   const nav = useNavigate()
   const { roster, toast } = useApp()
-  const [s, setS] = useState({ title: '', vod_url: '', map: 'Verdansk', mode: 'BR Quads', played_at: today(), placement: '', player_ids: [], notes: '' })
+  const { names: mapNames } = useMaps()
+  const [s, setS] = useState({ title: '', vod_url: '', map: '', mode: 'BR Quads', played_at: today(), placement: '', player_ids: [], notes: '' })
   const [busy, setBusy] = useState(false)
 
   useEffect(() => { if (id) api.session(id).then((x) => x && setS({ ...x, placement: x.placement ?? '' })) }, [id])
@@ -23,7 +25,7 @@ export default function SessionForm() {
   async function save(e) {
     e.preventDefault(); setBusy(true)
     try {
-      const { id: _i, created_at, created_by, ...rest } = s
+      const { id: _i, created_at, created_by, ...rest } = { ...s, map: s.map || 'Autre' }
       const newId = await api.saveSession(id ? { ...rest, id } : rest)
       toast(id ? 'Session mise à jour' : 'Session créée — à toi de taguer')
       nav(`/sessions/${newId}`)
@@ -46,7 +48,7 @@ export default function SessionForm() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <span className="label">Carte</span>
-            <div className="flex flex-wrap gap-2">{MAPS.map((m) => <Toggle key={m} on={s.map === m} onClick={() => set('map')(m)}>{m}</Toggle>)}</div>
+            <div className="flex flex-wrap gap-2">{[...new Set([...mapNames, ...(s.map && s.map !== 'Autre' ? [s.map] : []), 'Autre'])].map((m) => <Toggle key={m} on={s.map === m} onClick={() => set('map')(m)}>{m}</Toggle>)}</div>
           </div>
           <div>
             <span className="label">Mode</span>

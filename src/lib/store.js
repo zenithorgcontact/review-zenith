@@ -1,7 +1,7 @@
 // Couche de données unique. Supabase si configuré, sinon mode démo (localStorage)
 // qui reproduit les mêmes règles d'accès (coach = tout, joueur = ses sessions).
 import { supabase, DEMO } from './supabase'
-import { DEFAULT_ROSTER } from './constants'
+import { DEFAULT_ROSTER, PLAY_MAPS } from './constants'
 import { demoSeed } from './seed'
 
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36))
@@ -235,7 +235,11 @@ export const api = {
 
   /* ---------- Cartes (image de référence + zones) ---------- */
   async maps() {
-    if (DEMO) return Object.values(db().maps ||= {})
+    if (DEMO) {
+      const d = db()
+      if (!d.maps) { d.maps = Object.fromEntries(PLAY_MAPS.map((name) => [name, { name, pois: [] }])); commit() }
+      return Object.values(d.maps).sort((a, b) => a.name.localeCompare(b.name))
+    }
     return throwIf(await supabase.from('maps').select('*').order('name'))
   },
   async saveMap(name, { file, pois }) {
@@ -251,6 +255,11 @@ export const api = {
     }
     if (DEMO) { const d = db(); d.maps ||= {}; d.maps[name] = { pois: [], ...d.maps[name], ...patch }; commit(); return }
     throwIf(await supabase.from('maps').upsert(patch))
+  },
+
+  async deleteMap(name) {
+    if (DEMO) { const d = db(); delete d.maps[name]; commit(); return }
+    throwIf(await supabase.from('maps').delete().eq('name', name))
   },
 
   /* ---------- Spots de drop (scouting) ---------- */

@@ -3,19 +3,19 @@
 import { useEffect, useState } from 'react'
 import { api } from '../lib/store'
 import { useApp } from '../lib/app'
-import { PLAY_MAPS } from '../lib/constants'
 import { PageHeader, Toggle } from '../components/ui'
 import MapView from '../components/MapView'
 
 export default function Cartes() {
   const { toast, ask } = useApp()
   const [maps, setMaps] = useState([])
-  const [name, setName] = useState(PLAY_MAPS[0])
+  const [name, setName] = useState('')
+  const [newName, setNewName] = useState('')
   const [corner, setCorner] = useState(null) // premier coin du rectangle en cours
   const [draft, setDraft] = useState(null) // {x,y,w,h} en attente d'un nom
   const [label, setLabel] = useState('')
   const [busy, setBusy] = useState(false)
-  const load = () => api.maps().then(setMaps).catch((e) => toast(e.message, 'err'))
+  const load = () => api.maps().then((m) => { setMaps(m); setName((cur) => (m.some((x) => x.name === cur) ? cur : m[0]?.name || '')) }).catch((e) => toast(e.message, 'err'))
   useEffect(() => { load() }, [])
   const map = maps.find((m) => m.name === name) || { name, pois: [] }
   const pois = map.pois || []
@@ -35,6 +35,19 @@ export default function Cartes() {
     setCorner(null)
     if (r.w > 0.004 && r.h > 0.004) { setDraft(r); setLabel('') }
   }
+  async function addMap(e) {
+    e.preventDefault()
+    const n = newName.trim()
+    if (!n) return
+    if (maps.some((m) => m.name.toLowerCase() === n.toLowerCase())) { toast('Cette carte existe déjà', 'err'); return }
+    try { await api.saveMap(n, {}); setNewName(''); setName(n); toast(`Carte « ${n} » ajoutée`); load() }
+    catch (err) { toast(err.message, 'err') }
+  }
+  async function removeMap() {
+    if (!(await ask(`Retirer la carte « ${name} » ? Ses zones et son image seront supprimées. Les sessions et les drops déjà enregistrés gardent leur nom de carte.`))) return
+    try { await api.deleteMap(name); toast(`Carte « ${name} » retirée`); setName(''); load() }
+    catch (err) { toast(err.message, 'err') }
+  }
   async function savePois(next) {
     await api.saveMap(name, { pois: next }); load()
   }
@@ -48,10 +61,18 @@ export default function Cartes() {
   return (
     <div className="mx-auto max-w-5xl space-y-5">
       <PageHeader eyebrow="Administration" title="Cartes et zones"
-        sub="Une image par carte, puis les zones (POI) : Control Center, Zoo, etc. Les pourcentages du scouting se calculent avec ces zones." />
-      <div className="flex flex-wrap gap-2">
-        {PLAY_MAPS.map((m) => <Toggle key={m} on={name === m} onClick={() => { setName(m); setCorner(null); setDraft(null) }}>{m}{maps.find((x) => x.name === m)?.image_url ? ' ✓' : ''}</Toggle>)}
+        sub="Les cartes jouées en ce moment : ajoute-les ou retire celles qui ne sont plus en rotation. Pour chacune, une image et ses zones (Control Center, etc.)." />
+      <div className="flex flex-wrap items-center gap-2">
+        {maps.map((m) => <Toggle key={m.name} on={name === m.name} onClick={() => { setName(m.name); setCorner(null); setDraft(null) }}>{m.name}{m.image_url ? ' ✓' : ''}</Toggle>)}
+        <form onSubmit={addMap} className="flex gap-2">
+          <input className="input !w-44 !py-1.5 text-sm" placeholder="Nouvelle carte" value={newName} onChange={(e) => setNewName(e.target.value)} aria-label="Nom de la nouvelle carte" />
+          <button className="btn-ghost btn-sm" disabled={!newName.trim()}>+ Ajouter</button>
+        </form>
       </div>
+
+      {!name ? (
+        <div className="card p-8 text-center text-sm text-zinc-400">Aucune carte. Ajoute les cartes jouées en ce moment avec le champ ci-dessus.</div>
+      ) : (
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
         <div className="card p-4">
@@ -111,8 +132,10 @@ export default function Cartes() {
               </ul>
             )}
           </div>
+          <button className="w-full py-2 text-xs font-bold uppercase tracking-[0.14em] text-bad/80 hover:text-bad" onClick={removeMap}>Retirer la carte « {name} »</button>
         </div>
       </div>
+      )}
     </div>
   )
 }
