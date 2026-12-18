@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { background: #0b0b0d; color-scheme: dark; -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-ink text-zinc-200 font-sans antialiased; min-height: 100dvh; }
+  h1, h2, h3, h4 { @apply font-display tracking-wide text-zinc-50; }
+  ::selection { background: rgba(212, 175, 55, .35); }
+  input, select, textarea { font-size: 16px; } /* évite le zoom iOS */
+}
+
+@layer components {
+  .card { @apply rounded-2xl border border-white/[0.06] bg-ink-800/80 shadow-[0_1px_0_rgba(255,255,255,.03)_inset]; }
+  .card-gold { @apply rounded-2xl border border-gold/25 bg-gradient-to-b from-gold/[0.07] to-transparent; }
+  .label { @apply block text-[11px] font-semibold uppercase tracking-[0.14em] text-zinc-500 mb-1.5; }
+  .input { @apply w-full rounded-xl border border-white/10 bg-ink-900 px-3 py-2.5 text-zinc-100 placeholder-zinc-600 outline-none transition focus:border-gold/60 focus:ring-2 focus:ring-gold/15; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[.98] disabled:opacity-40 disabled:pointer-events-none select-none; }
+  .btn-gold { @apply btn bg-gradient-to-b from-gold-light to-gold text-ink shadow-[0_6px_24px_-8px_rgba(212,175,55,.6)] hover:brightness-110; }
+  .btn-ghost { @apply btn border border-white/10 bg-white/[0.03] text-zinc-200 hover:border-gold/40 hover:text-gold-light; }
+  .btn-danger { @apply btn border border-bad/30 bg-bad/10 text-bad hover:bg-bad/20; }
+  .chip { @apply inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-medium transition select-none cursor-pointer; }
+  .chip-off { @apply chip border-white/10 bg-white/[0.02] text-zinc-400 hover:border-white/25 hover:text-zinc-200; }
+  .chip-on { @apply chip border-gold/60 bg-gold/15 text-gold-light; }
+  .badge { @apply inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide; }
+  .eyebrow { @apply font-display text-[11px] uppercase tracking-[0.28em] text-gold; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+.bg-grain {
+  background-image:
+    radial-gradient(1200px 500px at 85% -10%, rgba(212,175,55,.08), transparent 60%),
+    radial-gradient(900px 400px at -10% 10%, rgba(155,107,255,.05), transparent 60%);
+}
+.scrollbar-none::-webkit-scrollbar { display: none; }
+.scrollbar-none { scrollbar-width: none; }
+
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; color: #111 !important; }
+  .no-print { display: none !important; }
+  .print-area { padding: 0 !important; }
+  .print-area * { color: #111 !important; border-color: #ddd !important; box-shadow: none !important; }
+  .print-area .card, .print-area .card-gold { background: #fff !important; break-inside: avoid; }
+  .print-area .print-gold { color: #9a7a1a !important; }
+  .print-area svg text { fill: #333 !important; }
+  .print-area .bar-track { background: #eee !important; }
+}

@@ -1,0 +1,33 @@
+{
+  "_doc": "Zones de l'écran en fractions de l'image [x, y, largeur, hauteur], mesurées sur une image 16:9. À CALIBRER avec `python -m zenith_analyzer calibrate <vod>` sur une vraie VOD de l'équipe (overlay, facecam et réglages HUD changent les positions).",
+  "regions": {
+    "minimap": [0.012, 0.025, 0.165, 0.29],
+    "center": [0.30, 0.52, 0.40, 0.26],
+    "banner": [0.12, 0.12, 0.76, 0.62]
+  },
+  "minimap_shape": "square",
+  "sampling": {
+    "split_every_s": 4,
+    "events_every_s": 1,
+    "track_every_s": 2,
+    "work_width": 1280
+  },
+  "keywords": {
+    "game_start": ["DEPLOIEMENT", "SAUTEZ", "SAUTER", "INFILTRATION", "DEPLOYING", "JUMP", "DEPLOY"],
+    "game_end": ["EQUIPE ELIMINEE", "ESCOUADE ELIMINEE", "SQUAD ELIMINATED", "SQUAD WIPED", "TEAM ELIMINATED", "VICTOIRE", "VICTORY", "FIN DE PARTIE", "MATCH TERMINE", "CLASSEMENT FINAL"],
+    "kill": ["ELIMINATION", "ELIMINE PAR VOUS", "KILL"],
+    "knock": ["A TERRE", "ADVERSAIRE A TERRE", "ENEMY DOWN", "DOWNED"],
+    "self_down": ["VOUS ETES A TERRE", "YOU ARE DOWN", "AUTO-REANIMATION", "SELF REVIVE"],
+    "death": ["VOUS AVEZ ETE ELIMINE", "ELIMINE PAR", "KILLED BY", "GOULAG", "SPECTATEUR"],
+    "revive": ["REANIMATION", "REANIMER", "REVIVING", "REVIVED"],
+    "gas": ["LE GAZ", "GAZ SE", "GAS CLOSING", "ZONE SE REFERME", "PROCHAIN CERCLE"],
+    "redeploy": ["REDEPLOIEMENT", "RACHAT", "REDEPLOY", "BUYBACK"]
+  },
+  "fight_cluster_s": 20,
+  "event_debounce_s": 3,
+  "track": {
+    "min_inliers": 12,
+    "max_speed_px_per_s": 40,
+    "map_max_side": 2048
+  }
+}

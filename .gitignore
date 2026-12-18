@@ -1,0 +1,9 @@
+node_modules
+dist
+.env
+.env.local
+__pycache__/
+*.pyc
+analyzer/**/*.features.npz
+analyzer/tests/out/
+analyzer/resultats/
