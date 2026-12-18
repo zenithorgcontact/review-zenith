@@ -107,3 +107,13 @@ export const DEFAULT_ROSTER = [
   ['P2o', 'p2oeu'],
   ['Zeldris', 'zeldris132217'],
 ]
+
+// Cartes fournies avec le site (image + zones). Utilisées tant que le coach
+// n'a pas envoyé sa propre image ou dessiné ses propres zones.
+// Image Hajin : metaradar.gg.
+export const MAP_PRESETS = {
+  Hajin: {
+    image: 'maps/hajin.jpg',
+    pois: [{"name": "14th Political Prison", "x": 0.1493, "y": 0.1333, "w": 0.1202, "h": 0.1153}, {"name": "Chang-San Air Base", "x": 0.0456, "y": 0.4633, "w": 0.1617, "h": 0.1412}, {"name": "Cheongun Village", "x": 0.4934, "y": 0.339, "w": 0.097, "h": 0.0678}, {"name": "Mirae General Hospital", "x": 0.5638, "y": 0.4237, "w": 0.0929, "h": 0.0825}, {"name": "Haneul Nuclear Reactor", "x": 0.767, "y": 0.2147, "w": 0.1575, "h": 0.2429}, {"name": "Nurigo Mall", "x": 0.7007, "y": 0.522, "w": 0.0912, "h": 0.0881}, {"name": "The Grid", "x": 0.6385, "y": 0.6158, "w": 0.0912, "h": 0.087}, {"name": "Cheonwang Peak Array", "x": 0.4643, "y": 0.6102, "w": 0.1078, "h": 0.096}, {"name": "Songdo Wharf", "x": 0.7919, "y": 0.6836, "w": 0.0995, "h": 0.096}, {"name": "Deadtown", "x": 0.1534, "y": 0.7006, "w": 0.0954, "h": 0.1017}, {"name": "Imjin Farmland", "x": 0.2819, "y": 0.7345, "w": 0.1161, "h": 0.1243}, {"name": "Wolves Stadium", "x": 0.5887, "y": 0.7322, "w": 0.0929, "h": 0.087}, {"name": "Hajin River Heights", "x": 0.6633, "y": 0.8249, "w": 0.0995, "h": 0.0847}],
+  },
+}

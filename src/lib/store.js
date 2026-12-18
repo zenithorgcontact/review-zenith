@@ -1,7 +1,7 @@
 // Couche de données unique. Supabase si configuré, sinon mode démo (localStorage)
 // qui reproduit les mêmes règles d'accès (coach = tout, joueur = ses sessions).
 import { supabase, DEMO } from './supabase'
-import { DEFAULT_ROSTER, PLAY_MAPS } from './constants'
+import { DEFAULT_ROSTER, PLAY_MAPS, MAP_PRESETS } from './constants'
 import { demoSeed } from './seed'
 
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36))
@@ -235,6 +235,15 @@ export const api = {
 
   /* ---------- Cartes (image de référence + zones) ---------- */
   async maps() {
+    // Complète avec l'image et les zones fournies si le coach n'a rien mis
+    const withPreset = (list) => list.map((m) => {
+      const p = MAP_PRESETS[m.name]
+      if (!p) return m
+      return { ...m, image_url: m.image_url || p.image, pois: m.pois?.length ? m.pois : p.pois }
+    })
+    return withPreset(await this._maps())
+  },
+  async _maps() {
     if (DEMO) {
       const d = db()
       if (!d.maps) { d.maps = Object.fromEntries(PLAY_MAPS.map((name) => [name, { name, pois: [] }])); commit() }
